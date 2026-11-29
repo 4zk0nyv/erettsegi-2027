@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Érettségi 2027 – Tanulótárs</title>
+  <meta name="description" content="Többtárgyas, statikus érettségi felkészítő: hét tantárgy, a 2024-es követelményekre épülő tananyag, kártyák, feladatok és szóbeli tételek.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Fő navigáció">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 8h7M9 12h7"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Érettségi 2027</strong><small>tantárgyválasztás</small></span>
+      </a>
+
+      <button class="icon-btn nav-close" data-action="toggle-menu" type="button" aria-label="Menü bezárása">×</button>
+      <!-- Egyetlen, JavaScript által generált menükomponens: lásd renderNav() az app.js-ben. -->
+      <nav class="nav" id="mainNav" aria-label="Tananyag oldalai"></nav>
+
+      <div class="sidebar-foot">
+        <div class="countdown-mini" id="countdownMini"></div>
+        <button class="theme-btn" data-action="toggle-theme" type="button" aria-label="Világos / sötét téma">
+          <span data-theme-icon>◐</span><span data-theme-label>Téma</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="topbar-brand" href="#/">Érettségi 2027</a>
+        <!-- Az aktív tantárgy neve minden oldalon látható; értékét a JS a jelenlegi state-ből írja. -->
+        <span class="subject-chip" id="activeSubjectChip" role="status" aria-live="polite" hidden></span>
+        <select class="track-select" id="trackSelect" aria-label="Tanulási terület" hidden></select>
+        <form class="search" id="searchForm" role="search">
+          <span class="search-ico" data-ico="search" aria-hidden="true"></span>
+          <input id="globalSearch" type="search" placeholder="Keresés: fogalom, téma, feladat…" autocomplete="off" aria-label="Keresés">
+          <kbd>/</kbd>
+        </form>
+        <div class="topbar-actions">
+          <span class="sync-chip" id="syncStatus" title="Szinkronizálás állapota">Szinkronizálás…</span>
+          <button class="btn btn-ghost btn-sm auth-btn" id="authBtn" type="button" data-auth-action="open-auth">Bejelentkezés</button>
+          <button class="icon-btn menu-btn" data-action="toggle-menu" type="button" aria-label="Menü megnyitása" aria-expanded="false"><span data-ico="menu"></span></button>
+          <button class="icon-btn" data-action="toggle-theme" type="button" aria-label="Téma váltása"><span data-theme-icon>◐</span></button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+
+    <div class="nav-scrim" data-action="toggle-menu" aria-hidden="true"></div>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal card card-pad" role="dialog" aria-modal="true" aria-label="Fiók és szinkronizálás">
+      <button class="icon-btn modal-close" type="button" data-auth-action="close-auth" aria-label="Bezárás">×</button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>Az alkalmazáshoz JavaScript szükséges.</noscript>
+
+  <script src="data/curriculum.js"></script>
+  <script src="data/sources.js"></script>
+  <script src="data/exam-schedule.js"></script>
+  <script src="data/exams.js"></script>
+  <script src="data/experiments.js"></script>
+  <script src="data/bio-oral.js"></script>
+  <script src="data/lvlup.js"></script>
+  <script src="data/topics/atomszerkezet.js"></script>
+  <script src="data/topics/kemiai-kotesek.js"></script>
+  <script src="data/topics/molekulak.js"></script>
+  <script src="data/topics/anyagi-halmazok.js"></script>
+  <script src="data/topics/kemiai-valtozasok.js"></script>
+  <script src="data/topics/hidrogen.js"></script>
+  <script src="data/topics/nemesgazok.js"></script>
+  <script src="data/topics/halogenelemek.js"></script>
+  <script src="data/topics/oxigencsoport.js"></script>
+  <script src="data/topics/nitrogen-csoport.js"></script>
+  <script src="data/topics/szen-csoport.js"></script>
+  <script src="data/topics/femek.js"></script>
+  <script src="data/topics/szerves-alapok.js"></script>
+  <script src="data/topics/szenhidrogenek.js"></script>
+  <script src="data/topics/halogen-tartalmu.js"></script>
+  <script src="data/topics/oxigen-tartalmu.js"></script>
+  <script src="data/topics/nitrogen-tartalmu.js"></script>
+  <script src="data/topics/szenhidratok.js"></script>
+  <script src="data/topics/feherjek.js"></script>
+  <script src="data/topics/nukleinsavak.js"></script>
+  <script src="data/topics/muanyagok.js"></script>
+  <script src="data/topics/energia.js"></script>
+  <script src="data/topics/anyagmennyiseg.js"></script>
+  <script src="data/topics/gazok.js"></script>
+  <script src="data/topics/oldatok.js"></script>
+  <script src="data/topics/egyenletekkel.js"></script>
+  <script src="data/topics/termokemia.js"></script>
+  <script src="data/topics/egyensuly.js"></script>
+  <script src="data/topics/ph.js"></script>
+  <script src="data/topics/elektrokemia.js"></script>
+  <script src="data/subjects/bio-emelt.js"></script>
+  <script src="data/subjects/bio-kozep.js"></script>
+  <script src="data/subjects/bio-kozep-advanced.js"></script>
+  <script src="data/subjects/matematika-kozep.js"></script>
+  <script src="data/subjects/magyar-kozep.js"></script>
+  <script src="data/subjects/magyar-irodalom.js"></script>
+  <script src="data/subjects/magyar-vizsga.js"></script>
+  <script src="data/subjects/magyar-sorrend.js"></script>
+  <script src="data/subjects/magyar-kidolgozott.js"></script>
+  <script src="data/subjects/tortenelem-kozep.js"></script>
+  <script src="data/subjects/angol-kozep.js"></script>
+  <script src="data/subjects.js"></script>
+  <script src="data/subjects/bio-emelt-advanced.js"></script>
+  <script src="data/subjects/bio-emelt-tanulokartyak.js"></script>
+  <!-- Csak nyilvános konfiguráció. Titkos kulcs soha ne kerüljön ide. -->
+  <script src="assets/config.js"></script>
+  <script src="assets/sync.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
