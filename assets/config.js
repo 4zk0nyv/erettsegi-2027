@@ -16,12 +16,12 @@
  * hogy a szinkronizálás nincs beállítva.
  */
 window.ERETTSEGI_CONFIG = {
-  /* Pl. https://abcdefghijklmno.supabase.co – végén NINCS slash. */
-  supabaseUrl: "",
+  /* A Supabase projekt URL-e – végén NINCS slash. */
+  supabaseUrl: "https://mpgyvpwhpwwdkxhhqqjt.supabase.co",
 
-  /* Pl. sb_publishable_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx */
-  supabaseKey: "",
+  /* Publishable (nyilvános, RLS mögött biztonságos) kulcs. */
+  supabaseKey: "sb_publishable_EDHFSFp48hCeiNSzVZmFlg_3vyUIDSu",
 
-  /* true csak akkor, ha a fenti két mező kitöltött és az SQL migráció lefutott. */
-  enabled: false
+  /* A migráció és az RLS ellenőrizve: true. */
+  enabled: true
 };
