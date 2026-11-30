@@ -1,4 +1,4 @@
-﻿/* Érettségi 2027 – többtárgyas, offline-first tanulótárs
+/* Érettségi 2027 – többtárgyas, offline-first tanulótárs
    Statikus alkalmazás. Nincs build, nincs szerver, nincs hálózat. */
 (function () {
   "use strict";
@@ -5271,10 +5271,10 @@
   function signedInStatus(st) {
     return !!st && !!st.configured && ["signed-in", "syncing", "pending", "offline", "error"].indexOf(st.state) >= 0;
   }
-  function fmtWhen(iso) {
-    if (!iso) return "–";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso);
+  function fmtWhen(isoStr) {
+    if (!isoStr) return "–";
+    var d = new Date(isoStr);
+    if (isNaN(d.getTime())) return String(isoStr);
     return pad(d.getHours()) + ":" + pad(d.getMinutes()) + " · " + iso(d);
   }
   function syncStateLabel(st) {
