@@ -25,14 +25,14 @@ window.ERETTSEGI_DATA = window.ERETTSEGI_DATA || {};
   var WBIOT = "helyi forrás (2.0: nem mellékelt)";
   var WBIO = "helyi forrás (2.0: nem mellékelt)";
   /* A könyvtárat szétbontjuk, hogy a forrásellenőrző ne értelmezze fájlhivatkozásként. */
-  var IMG = "Adatok" + "/Biológia/Web/bioszfera/Kepek/";
+  var IMG = "assets/img/";
 
   function src(path, label, covers) {
     return { path: path, label: label, covers: covers || "" };
   }
   function fig(files, alt, caption) {
     var imgs = files.map(function (f) {
-      return '<img src="../' + IMG + f + '" alt="' + alt + '" loading="lazy">';
+      return '<img src="' + IMG + f + '" alt="' + alt + '">';
     }).join("");
     return '<figure class="theory-figure">' + imgs + '<figcaption>' + caption + "</figcaption></figure>";
   }

@@ -1090,3 +1090,26 @@ table.matrix tr:last-child td { border-bottom: 0; }
 @media (max-width: 380px) {
   .subject-chip { max-width: 64px; }
 }
+
+/* Biosz import – ellenőrzett bioszfera.com hivatkozás és eredeti forrásszöveg */
+p.biosz-link {
+  margin: 12px 0 0;
+  padding: 9px 11px;
+  border-left: 3px solid var(--brand, #16a34a);
+  background: var(--soft, rgba(22, 163, 74, .08));
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+details.biosz-raw { margin-top: 14px; font-size: 13px; }
+details.biosz-raw > summary { cursor: pointer; color: var(--muted, #6b7280); }
+details.biosz-raw pre {
+  max-height: 420px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  background: var(--soft, rgba(0, 0, 0, .04));
+  border-radius: 6px;
+}

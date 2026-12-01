@@ -1,4 +1,4 @@
-/* Érettségi 2027 – többtárgyas, offline-first tanulótárs
+﻿/* Érettségi 2027 – többtárgyas, offline-first tanulótárs
    Statikus alkalmazás. Nincs build, nincs szerver, nincs hálózat. */
 (function () {
   "use strict";
