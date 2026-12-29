@@ -452,10 +452,20 @@
       /* Események először: UUID kulcs miatt az újraküldés nem duplikál. */
       var events = q.filter(function (e) { return e.type === "event"; });
       if (events.length) {
+        /* A progress_events oszlopai snake_case · a PostgREST elutasítja
+           az ismeretlen (camelCase) kulcsokat, ezért itt képezzük le őket. */
         var payload = events.map(function (e) {
-          var ev = clone(e.event);
-          ev.user_id = session.user.id;
-          return ev;
+          var ev = clone(e.event) || {};
+          return {
+            id: ev.id || uid(),
+            user_id: session.user.id,
+            subject_id: ev.subjectId || "",
+            topic_id: ev.topicId || null,
+            item_id: ev.itemId || null,
+            kind: ev.kind,
+            payload: isObj(ev.payload) ? ev.payload : {},
+            occurred_at: ev.occurredAt || new Date().toISOString()
+          };
         });
         await request("/rest/v1/progress_events", {
           method: "POST",
